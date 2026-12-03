@@ -49,3 +49,11 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R24 | The fetcher is callable only through its binding: no public route, no secrets, no bindings of its own. | approved (Dec 3, 2026) |
 | R25 | Health signals carry no secrets, figures or URLs. | approved (Dec 3, 2026) |
 | R26 | A change of registration-URL host holds the race for review. | approved (Dec 3, 2026) |
+
+## Added after Option B (no live AI)
+| # | Rule | Status |
+|---|---|---|
+| R27 | Invisible page markup (such as schema.org data) never confirms a fact on its own: it must match the page's visible text, or a second organiser source must agree. | approved (Dec 3, 2026) |
+| R28 | The published-data pointer moves last, only if it hasn't changed since the build started, and its generation number only goes up. | approved (Dec 3, 2026) |
+| R29 | Every published fact has a maximum age; older facts become unknown. | approved (Dec 3, 2026) |
+| R30 | Evals that read web pages run with no file-writing, shell or network tools. | approved (Dec 3, 2026) |
