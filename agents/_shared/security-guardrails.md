@@ -1,0 +1,51 @@
+# Security guardrails (shared)
+
+Every agent reads this file at the start of every session, before its own guardrails, playbook and lessons. Each rule comes from a Security finding. Rules are never deleted: a rule that proves wrong is marked "retired" with the evidence, and a replacement rule links to it.
+
+Status: **approved** (the project owner approved it, with date), **proposed** (awaiting approval) or **retired**.
+
+## Data and privacy
+| # | Rule | Status |
+|---|---|---|
+| R1 | Public privacy claims match what the system actually logs and stores. Never promise "nothing stored" when logs exist. | approved (Dec 3, 2026) |
+| R2 | The model never receives raw text from external data feeds (weather, air quality). Code turns feeds into typed values first. | approved (Dec 3, 2026) |
+| R6 | Retired for P1: replaced by R11. (Original: no GPS, address, neighbourhood or IP stored; location at city level.) | retired |
+| R7 | Health mentions (pain, injury, illness, medication, pregnancy) in user text get a fixed referral from code and are redacted from logs. Not applicable to P1 (no user text reaches a model). | approved (Dec 3, 2026) |
+| R11 | Postal codes use the first 3 characters (FSA) only. Coordinates and FSA stay on the device. | approved (Dec 3, 2026) |
+| R12 | No user data is sent to OpenStreetMap services. | approved (Dec 3, 2026) |
+
+## AI and model use
+| # | Rule | Status |
+|---|---|---|
+| R3 | Every safety threshold is enforced in code. A prompt may restate it but never enforces it. | approved (Dec 3, 2026) |
+| R4 | AI output is rendered as text or sanitised markdown only. Never `innerHTML` or raw HTML. | approved (Dec 3, 2026) |
+| R5 | Only the server-side pipeline calls Claude. The browser never does. The production key lives only in the hosting provider's secret store. The eval key lives in its own capped workspace and never runs on pull requests from forks. | approved (Dec 3, 2026) |
+| R20 | Code, not the model, decides publish status ("confirmed", "unconfirmed", legitimacy signals). | approved (Dec 3, 2026) |
+
+## Crawling and third-party data
+| # | Rule | Status |
+|---|---|---|
+| R9 | A platform deny-list is checked on every candidate URL, fetch and redirect target. | approved (Dec 3, 2026) |
+| R10 | Check each site's terms and robots.txt before crawling it, and log the check. | approved (Dec 3, 2026) |
+| R13 | Never store search-engine results without a licence that allows storage. | approved (Dec 3, 2026) |
+| R14 | Common Crawl is for URL discovery only, through its URL index. Its page copies are never read. Published facts come only from a live, permitted fetch of the organiser's own site. | approved (Dec 3, 2026) |
+| R15 | Follow Common Crawl's fair-use and rate rules. | approved (Dec 3, 2026) |
+| R16 | Race Roster is link-only: no automated fetches without written permission. | approved (Dec 3, 2026) |
+| R17 | Block server-side request forgery: public http(s) addresses on ports 80 and 443 only, at most 3 redirects, each hop re-checked. Pin the resolved IP, or where the platform can't, use the approved compensating controls (fetcher isolated with no secrets or bindings, DNS check on every hop). | approved (Dec 3, 2026) |
+
+## Site, code and supply chain
+| # | Rule | Status |
+|---|---|---|
+| R8 | No new dependency without checking the official registry, maintenance, licence and a pinned version. | approved (Dec 3, 2026) |
+| R18 | The site makes no third-party browser requests. Analytics are counted on our own server: a fixed list of event names, no parameters, no IP. | approved (Dec 3, 2026) |
+| R19 | GitHub Actions are pinned to a commit SHA and run with least privilege (`contents: read` by default). No `pull_request_target` with secrets. | approved (Dec 3, 2026) |
+
+## Added at gate 6
+| # | Rule | Status |
+|---|---|---|
+| R21 | Code never fetches a URL the model produced. | approved (Dec 3, 2026) |
+| R22 | Every device downloads the same data files. Location never appears in any path, query or hash. | approved (Dec 3, 2026) |
+| R23 | No person names in the store, the output or eval logs. | approved (Dec 3, 2026) |
+| R24 | The fetcher is callable only through its binding: no public route, no secrets, no bindings of its own. | approved (Dec 3, 2026) |
+| R25 | Health signals carry no secrets, figures or URLs. | approved (Dec 3, 2026) |
+| R26 | A change of registration-URL host holds the race for review. | approved (Dec 3, 2026) |
