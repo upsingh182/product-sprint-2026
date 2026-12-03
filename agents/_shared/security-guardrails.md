@@ -57,3 +57,9 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R28 | The published-data pointer moves last, only if it hasn't changed since the build started, and its generation number only goes up. | approved (Dec 3, 2026) |
 | R29 | Every published fact has a maximum age; older facts become unknown. | approved (Dec 3, 2026) |
 | R30 | Evals that read web pages run with no file-writing, shell or network tools. | approved (Dec 3, 2026) |
+
+## Added at gate 7
+| # | Rule | Status |
+|---|---|---|
+| R31 | Data a user creates stays on their device unless a named security requirement allows otherwise. Each saved item lists its fields and how long it is kept. | approved (Dec 3, 2026) |
+| R32 | Every endpoint that accepts writes from users takes fixed-choice fields only, stores counts only, and changes nothing automatically. | approved (Dec 3, 2026) |

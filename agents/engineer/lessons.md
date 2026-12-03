@@ -9,3 +9,4 @@ Format: one line: what went wrong → the rule that prevents it → source link 
 - Control assumed CODEOWNERS works in a solo repo → check the platform can enforce a control before relying on it → P1 G6 tech panel J5 → 2026-12-03
 - Auto-publishing and local deploy not covered by approval rules → scoped standing approval; deploys gated → P1 G6 tech panel J6 → 2026-12-03
 - Spike planned outside the target runtime → run spikes on the chosen platform → P1 G6 tech panel J7 → 2026-12-03
+- The "No AI" release claim was checked for one vendor only → release-claim checks cover every provider and the data pipeline, proven by a fixture that must fail → P1 G4–5 product panel AM3 → 2026-12-03
