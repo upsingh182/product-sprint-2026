@@ -81,3 +81,6 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R40 | Docs never say CI "prevents" leaks. CI detects after the push. Prevention is the local hooks and push protection. | approved (Dec 5, 2026, K) |
 | R41 | Scanners list tracked files from git and never skip a tracked file. | approved (Dec 5, 2026, K) |
 | R42 | CI shell steps use pipefail and tell "no match" apart from "error". | approved (Dec 5, 2026, K) |
+| R43 | Every value read from storage or a data file is type- and range-checked before use, with a safe default. | approved (Dec 6, 2026, K) |
+| R44 | Generated files (.ics or any export) strip CR, LF and control characters from every field and build each line from a fixed property list. | approved (Dec 6, 2026, K) |
+| R45 | The data build rejects or nulls any URL that isn't https and any id outside `[a-z0-9-]`. | approved (Dec 6, 2026, K) |
