@@ -79,3 +79,5 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R38 | A required check never passes by being skipped. A job that can't run (missing secret, fork) fails with a reason. | approved (Dec 5, 2026, K) |
 | R39 | A committed script checks workflows: SHA pins, permissions, timeouts, no `pull_request_target`/`workflow_run`, no event text in `run:`. | approved (Dec 5, 2026, K) |
 | R40 | Docs never say CI "prevents" leaks. CI detects after the push. Prevention is the local hooks and push protection. | approved (Dec 5, 2026, K) |
+| R41 | Scanners list tracked files from git and never skip a tracked file. | approved (Dec 5, 2026, K) |
+| R42 | CI shell steps use pipefail and tell "no match" apart from "error". | approved (Dec 5, 2026, K) |
