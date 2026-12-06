@@ -69,3 +69,13 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 |---|---|---|
 | R33 | CI test workflows run repo code only, with the runner's preinstalled interpreters: no installs, no network fetches, no secrets. Any test that runs a build script runs it on a temporary copy. | approved (Dec 5, 2026, K) |
 | R34 | CI browser tests serve on 127.0.0.1 only, use a temporary Chrome profile with background networking off and the sandbox on, and pass only when the result line shows at least one test passed and zero failed. | approved (Dec 5, 2026, K) |
+
+## Added at gate 9
+| # | Rule | Status |
+|---|---|---|
+| R35 | Scanners never print a matched value or the pattern that matched. The private blocklist reports a count only. | approved (Dec 5, 2026, K) |
+| R36 | Every scanner has a self-test with synthetic values built at runtime, and a canary that must hit. | approved (Dec 5, 2026, K) |
+| R37 | No manifest, lockfile, off-site script or style, or non-stdlib import without an R8 review recorded in the dependency allowlist. CI enforces it. | approved (Dec 5, 2026, K) |
+| R38 | A required check never passes by being skipped. A job that can't run (missing secret, fork) fails with a reason. | approved (Dec 5, 2026, K) |
+| R39 | A committed script checks workflows: SHA pins, permissions, timeouts, no `pull_request_target`/`workflow_run`, no event text in `run:`. | approved (Dec 5, 2026, K) |
+| R40 | Docs never say CI "prevents" leaks. CI detects after the push. Prevention is the local hooks and push protection. | approved (Dec 5, 2026, K) |
