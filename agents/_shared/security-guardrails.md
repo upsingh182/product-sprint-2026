@@ -63,3 +63,9 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 |---|---|---|
 | R31 | Data a user creates stays on their device unless a named security requirement allows otherwise. Each saved item lists its fields and how long it is kept. | approved (Dec 3, 2026) |
 | R32 | Every endpoint that accepts writes from users takes fixed-choice fields only, stores counts only, and changes nothing automatically. | approved (Dec 3, 2026) |
+
+## Added at gate 8
+| # | Rule | Status |
+|---|---|---|
+| R33 | CI test workflows run repo code only, with the runner's preinstalled interpreters: no installs, no network fetches, no secrets. Any test that runs a build script runs it on a temporary copy. | approved (Dec 5, 2026, K) |
+| R34 | CI browser tests serve on 127.0.0.1 only, use a temporary Chrome profile with background networking off and the sandbox on, and pass only when the result line shows at least one test passed and zero failed. | approved (Dec 5, 2026, K) |
