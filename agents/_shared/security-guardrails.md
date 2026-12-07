@@ -113,3 +113,11 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R60 | A write endpoint gets its storage binding only after the UI that calls it and the privacy text that describes it ship together. | approved (Dec 6, 2026, K) |
 | R61 | A client send helper whose result the user sees returns the real outcome. | approved (Dec 6, 2026, K) |
 | R62 | Every server-side header check has a real-browser test that sends the request the way the shipped client does. Fake requests with hand-set headers never prove a header check. Security requirements are checked as a set against the browser standard and the host's behaviour. | approved (Dec 6, 2026, K) |
+
+## Added at gate 11, round 2
+| # | Rule | Status |
+|---|---|---|
+| R63 | Every view that sends data to our server links to the privacy page, and the privacy page names every event and stored key the release can send or write. | approved (Dec 6, 2026, K) |
+| R64 | A server allowlist holds only the event names the shipped client can send. Names for features that haven't shipped are added when the feature ships. | approved (Dec 6, 2026, K) |
+| R65 | A CI step that reads a test summary requires at least 1 passed, and 0 failed, 0 skipped and 0 todo. | approved (Dec 6, 2026, K) |
+| R66 | An amended review or requirements document keeps the full text of every requirement it still uses. It never replaces that text with "unchanged from the earlier version". | approved (Dec 6, 2026, K) |
