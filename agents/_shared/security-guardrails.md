@@ -84,3 +84,12 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R43 | Every value read from storage or a data file is type- and range-checked before use, with a safe default. | approved (Dec 6, 2026, K) |
 | R44 | Generated files (.ics or any export) strip CR, LF and control characters from every field and build each line from a fixed property list. | approved (Dec 6, 2026, K) |
 | R45 | The data build rejects or nulls any URL that isn't https and any id outside `[a-z0-9-]`. | approved (Dec 6, 2026, K) |
+
+## Added for the AI spike (gate 10)
+| # | Rule | Status |
+|---|---|---|
+| R46 | Tool-less evals prove it from the session's own report: init shows no tools and no MCP servers, zero tool calls per case, no saved session, prompt on stdin. The session that runs or reads the harness sees only scorer counts, never raw model output or page text. | approved (Dec 6, 2026, K) |
+| R47 | Shipped answers are typed fact values in code templates, plus the saved date and the organiser link from our data. No copied page sentences, no model-written text. | approved (Dec 6, 2026, K) |
+| R48 | Each allow-listed fact type declares its type, length cap and maximum age in one config. The build turns older facts into unknown, with a test. | approved (Dec 6, 2026, K) |
+| R49 | Third-party page text goes to a model provider only after the account's model-training setting is confirmed off and the date recorded. | approved (Dec 6, 2026, K) |
+| R50 | Every injection probe set ships with a scorer self-test: an output that follows each injection must hard-fail. | approved (Dec 6, 2026, K) |
