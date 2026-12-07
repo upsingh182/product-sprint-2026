@@ -100,3 +100,16 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R51 | Location the user enters or the device provides (postal-code area, coordinates) lives in memory only. It never appears in a URL, history state, page title, form submission, storage, log, analytics event or export, unless a named security requirement allows it with a field list and age. | approved (Dec 6, 2026, K) |
 | R52 | Geographic points (postal-code area points, venue points) come only from official open datasets, are built offline, rounded to 2 decimals and shipped with the licence's attribution. No third-party geocoding API without a Security review. An ambiguous match becomes unknown. | approved (Dec 6, 2026, K) |
 | R53 | Distances shown to users state their basis and precision (area centre to town, rounded). | approved (Dec 6, 2026, K) |
+
+## Added at gate 11 (launch)
+| # | Rule | Status |
+|---|---|---|
+| R54 | Production never falls back to sample or fixture data. If real data fails to load, the page says so. | approved (Dec 6, 2026, K) |
+| R55 | "Clear my data" removes every key the app writes, and the privacy notice lists every key with its fields and when it's deleted, stated as it actually happens. | approved (Dec 6, 2026, K) |
+| R56 | Host and edge features that inject scripts, beacons or cookies stay off. A launch check compares the served HTML with the repo file. | approved (Dec 6, 2026, K) |
+| R57 | A deploy publishes an allowlisted file set only. Tests, fixtures, build scripts and private data never ship, and unknown paths return a real 404. | approved (Dec 6, 2026, K) |
+| R58 | Server functions set their own security headers in code, read no IP and no headers beyond those their security requirement names, never log request data, and are limited to their own routes. | approved (Dec 6, 2026, K) |
+| R59 | Every SQL statement a Function runs is executed in CI against the committed schema with Python's `sqlite3` before any storage binding is created. | approved (Dec 6, 2026, K) |
+| R60 | A write endpoint gets its storage binding only after the UI that calls it and the privacy text that describes it ship together. | approved (Dec 6, 2026, K) |
+| R61 | A client send helper whose result the user sees returns the real outcome. | approved (Dec 6, 2026, K) |
+| R62 | Every server-side header check has a real-browser test that sends the request the way the shipped client does. Fake requests with hand-set headers never prove a header check. Security requirements are checked as a set against the browser standard and the host's behaviour. | approved (Dec 6, 2026, K) |
