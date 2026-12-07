@@ -93,3 +93,10 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R48 | Each allow-listed fact type declares its type, length cap and maximum age in one config. The build turns older facts into unknown, with a test. | approved (Dec 6, 2026, K) |
 | R49 | Third-party page text goes to a model provider only after the account's model-training setting is confirmed off and the date recorded. | approved (Dec 6, 2026, K) |
 | R50 | Every injection probe set ships with a scorer self-test: an output that follows each injection must hard-fail. | approved (Dec 6, 2026, K) |
+
+## Added for postal-code area search (gate 10)
+| # | Rule | Status |
+|---|---|---|
+| R51 | Location the user enters or the device provides (postal-code area, coordinates) lives in memory only. It never appears in a URL, history state, page title, form submission, storage, log, analytics event or export, unless a named security requirement allows it with a field list and age. | approved (Dec 6, 2026, K) |
+| R52 | Geographic points (postal-code area points, venue points) come only from official open datasets, are built offline, rounded to 2 decimals and shipped with the licence's attribution. No third-party geocoding API without a Security review. An ambiguous match becomes unknown. | approved (Dec 6, 2026, K) |
+| R53 | Distances shown to users state their basis and precision (area centre to town, rounded). | approved (Dec 6, 2026, K) |
