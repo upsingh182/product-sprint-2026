@@ -55,7 +55,7 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 |---|---|---|
 | R27 | Invisible page markup (such as schema.org data) never confirms a fact on its own: it must match the page's visible text, or a second organiser source must agree. | approved (Dec 3, 2026) |
 | R28 | The published-data pointer moves last, only if it hasn't changed since the build started, and its generation number only goes up. | approved (Dec 3, 2026) |
-| R29 | Every published fact has a maximum age; older facts become unknown. | approved (Dec 3, 2026) |
+| R29 | Every published fact has a maximum age; older facts become unknown. | approved (Dec 3, 2026); amended for P1 v1, see A-R29/R48 (Dec 7, 2026, K for U) |
 | R30 | Evals that read web pages run with no file-writing, shell or network tools. | approved (Dec 3, 2026) |
 
 ## Added at gate 7
@@ -90,7 +90,7 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 |---|---|---|
 | R46 | Tool-less evals prove it from the session's own report: init shows no tools and no MCP servers, zero tool calls per case, no saved session, prompt on stdin. The session that runs or reads the harness sees only scorer counts, never raw model output or page text. | approved (Dec 6, 2026, K) |
 | R47 | Shipped answers are typed fact values in code templates, plus the saved date and the organiser link from our data. No copied page sentences, no model-written text. | approved (Dec 6, 2026, K) |
-| R48 | Each allow-listed fact type declares its type, length cap and maximum age in one config. The build turns older facts into unknown, with a test. | approved (Dec 6, 2026, K) |
+| R48 | Each allow-listed fact type declares its type, length cap and maximum age in one config. The build turns older facts into unknown, with a test. | approved (Dec 6, 2026, K); amended for P1 v1, see A-R29/R48 (Dec 7, 2026, K for U) |
 | R49 | Third-party page text goes to a model provider only after the account's model-training setting is confirmed off and the date recorded. | approved (Dec 6, 2026, K) |
 | R50 | Every injection probe set ships with a scorer self-test: an output that follows each injection must hard-fail. | approved (Dec 6, 2026, K) |
 
@@ -121,3 +121,20 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 | R64 | A server allowlist holds only the event names the shipped client can send. Names for features that haven't shipped are added when the feature ships. | approved (Dec 6, 2026, K) |
 | R65 | A CI step that reads a test summary requires at least 1 passed, and 0 failed, 0 skipped and 0 todo. | approved (Dec 6, 2026, K) |
 | R66 | An amended review or requirements document keeps the full text of every requirement it still uses. It never replaces that text with "unchanged from the earlier version". | approved (Dec 6, 2026, K) |
+
+## Added at gate 11, round 3
+| # | Rule | Status |
+|---|---|---|
+| R67 | When privacy text ships ahead of the feature it describes (R60), the page says nothing a reader can't see or use for longer than a stated time box. Then the feature goes live, or the text is pulled. | proposed |
+| R68 | Every contact route a public page offers accepts the kind of message it's offered for, with no required fields meant for another purpose. It warns what becomes public (text and username), and someone is notified of new messages. | proposed |
+| R69 | An edge or zone setting that can set a cookie, inject content or challenge visitors (bot protection, attack mode, challenges, tag managers, browser monitoring) is turned on only in the same change that updates the privacy page. A live check confirms no `Set-Cookie` after any zone change. | proposed |
+| R70 | Every contact or reporting route a public page promises is switched on and opened signed out before the deploy that publishes it. | proposed |
+| R71 | Every retention promise has a mechanism (a scheduled job, or a dated recurring reminder with an owner) in place before the first row is stored. | proposed |
+| R78 | A regex that stands in for an HTML tokenizer uses the spec's exact character sets (end-tag whitespace is tab, LF, FF, CR, space), never `\s`. A browser-accepted form the regex misses gets a planted test. | proposed |
+
+## Waivers
+**A-R29/R48 (waiver, P1 v1 only).** Approved by the CEO (K for U, Dec 7, 2026), issue #47 option B. On the P1 v1 race page, listing facts older than 14 days stay visible instead of becoming unknown. The page adds "Last checked on <Mon D, YYYY>. Details on organiser's website" after Race facts. The link is the race's https organiser site; with no safe link, the text is plain. The date is the race's `checked_on` (U's own re-check), else the public saved-on date; the listing's own date never counts, and the source line calls it "listing dated <date>". With no valid date, no line is shown and nothing is invented. Dates are kept only as real ASCII YYYY-MM-DD values (build and app).
+- **Safeguards:** facts stay labelled Unconfirmed; the Terms say to confirm on the organiser's site; the build drops `checked_on` dates later than the saved-on date and refuses a future saved-on date. U re-checks organiser sites every 2 weeks; the recurring reminder for this is deferred by U (Dec 7, 2026) and is not yet in place.
+- **Scope:** P1 v1 static listing facts only. It does **not** cover v1.1 typed answers (R47 and R48 still apply in full), forecasts, legitimacy signals, or any fact shown as confirmed.
+- **Ends:** when v1.1 ships or on Mar 1, 2027, whichever comes first, unless U renews it in writing.
+- **Owner:** U. **Evidence:** issue #47; PR #53; Security and Tech panel reviews (Dec 7, 2026).
