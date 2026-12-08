@@ -125,12 +125,18 @@ Status: **approved** (the project owner approved it, with date), **proposed** (a
 ## Added at gate 11, round 3
 | # | Rule | Status |
 |---|---|---|
-| R67 | When privacy text ships ahead of the feature it describes (R60), the page says nothing a reader can't see or use for longer than a stated time box. Then the feature goes live, or the text is pulled. | proposed |
-| R68 | Every contact route a public page offers accepts the kind of message it's offered for, with no required fields meant for another purpose. It warns what becomes public (text and username), and someone is notified of new messages. | proposed |
-| R69 | An edge or zone setting that can set a cookie, inject content or challenge visitors (bot protection, attack mode, challenges, tag managers, browser monitoring) is turned on only in the same change that updates the privacy page. A live check confirms no `Set-Cookie` after any zone change. | proposed |
-| R70 | Every contact or reporting route a public page promises is switched on and opened signed out before the deploy that publishes it. | proposed |
-| R71 | Every retention promise has a mechanism (a scheduled job, or a dated recurring reminder with an owner) in place before the first row is stored. | proposed |
-| R78 | A regex that stands in for an HTML tokenizer uses the spec's exact character sets (end-tag whitespace is tab, LF, FF, CR, space), never `\s`. A browser-accepted form the regex misses gets a planted test. | proposed |
+| R67 | When privacy text ships ahead of the feature it describes (R60), the page says nothing a reader can't see or use for longer than a stated time box. Then the feature goes live, or the text is pulled. | approved (Dec 7, 2026, U) |
+| R68 | Every contact route a public page offers accepts the kind of message it's offered for, with no required fields meant for another purpose. It warns what becomes public (text and username), and someone is notified of new messages. | approved (Dec 7, 2026, U) |
+| R69 | An edge or zone setting that can set a cookie, inject content or challenge visitors (bot protection, attack mode, challenges, tag managers, browser monitoring) is turned on only in the same change that updates the privacy page. A live check confirms no `Set-Cookie` after any zone change. | approved (Dec 7, 2026, U) |
+| R70 | Every contact or reporting route a public page promises is switched on and opened signed out before the deploy that publishes it. | approved (Dec 7, 2026, U) |
+| R71 | Every retention promise has a mechanism (a scheduled job, or a dated recurring reminder with an owner) in place before the first row is stored. | approved (Dec 7, 2026, U) |
+| R72 | Every public file or setting with an expiry date has a dated renewal reminder with an owner, at least 30 days before it expires. | approved (Dec 7, 2026, U) |
+| R73 | Lowering a CI test floor is its own commit, with the reason and the list of removed tests, and gets Security review. | approved (Dec 7, 2026, U) |
+| R74 | A CI step that reads a tool's summary line requires exactly one such line of each kind, checked by both a total count and a presence check for each kind, so something a test prints can't stand in for the summary. | approved (Dec 7, 2026, U) |
+| R75 | A date that controls freshness (checked or saved dates) is rejected or nulled if it is later than the build date. | approved (Dec 7, 2026, U) |
+| R76 | A waiver of an approved rule records its scope, owner, end date and safeguards, and each safeguard has a working mechanism before the waiver takes effect. The waiver shows in the rule's status cell. | approved (Dec 7, 2026, U) |
+| R77 | Date and ID regexes in Python use `[0-9]` or `re.ASCII`, never a bare `\d`. | approved (Dec 7, 2026, U) |
+| R78 | A regex that stands in for an HTML tokenizer uses the spec's exact character sets (end-tag whitespace is tab, LF, FF, CR, space), never `\s`. A browser-accepted form the regex misses gets a planted test. | approved (Dec 7, 2026, U) |
 
 ## Waivers
 **A-R29/R48 (waiver, P1 v1 only).** Approved by the CEO (K for U, Dec 7, 2026), issue #47 option B. On the P1 v1 race page, listing facts older than 14 days stay visible instead of becoming unknown. The page adds "Last checked on <Mon D, YYYY>. Details on organiser's website" after Race facts. The link is the race's https organiser site; with no safe link, the text is plain. The date is the race's `checked_on` (U's own re-check), else the public saved-on date; the listing's own date never counts, and the source line calls it "listing dated <date>". With no valid date, no line is shown and nothing is invented. Dates are kept only as real ASCII YYYY-MM-DD values (build and app).
